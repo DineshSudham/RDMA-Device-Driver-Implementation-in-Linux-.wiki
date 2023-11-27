@@ -22,7 +22,7 @@ Query
 Work with events, typically involving Operating systems.
 
 Control path verbs governs the allocation, modification and destroying recourses.
-# Data path provides
+# Data path
 Post Send
 Post Receive
 Poll CQ
