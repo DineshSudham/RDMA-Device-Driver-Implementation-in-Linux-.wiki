@@ -44,8 +44,11 @@ Responder receives the packet and queued in the received buffer and then verifie
 # RDMA Memory Management
 RDMA requires special kind of memory allocation called as "Memory Registration", Properties of Memory registration are
 Protection, access permission for READ/WRITE and Remotely/Locally.
-Memory Pinning, means physical memory is locked
+Memory Pinning, means physical memory is locked, it has advantages such as memory pages are always in present in RAM, low latency, pages are never swapped out.
 Translation Handle, access the memory from HW
+
+Memory registration happens inside IB device driver, it involves the Operating system(OS).Memory registration typically happens once at the start of the RDMA Process.
+
 
 
 
