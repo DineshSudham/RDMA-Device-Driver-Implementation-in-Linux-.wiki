@@ -22,7 +22,7 @@ Query
 Work with events, typically involving Operating systems.
 
 Control path verbs governs the allocation, modification and destroying recourses.
-## Data path provides
+# Data path provides
 Post Send
 Post Receive
 Poll CQ
@@ -36,6 +36,20 @@ RDMA verbs used in applications such as
 3) HPC computing
 4) Artificial Intelligence (AI)
 
+#RDMA Data path
+Requester post a work queue element(WQE) into a send Queue(SQ), NIC fetches the WQE to WQE cache. NIC gets the virtual address of the data buffer, NIC translates virtual address into physical address through memory translation Table(MTT) and then retrieves the data from the host buffer, NIC appends the ethernet header and sends out the packet to the responder.
+
+Responder receives the packet and queued in the received buffer and then verified the out of order sequence packets, NIC fetches the WQE from receive queue, queries the host buffer physical address using MTT and DMAs the data. Replies an ACK packet to the requester and notifies the user with a CQE to indicate receive WQE is processed.
+
+#RDMA Memory Management
+RDMA requires special kind of memory allocation called as "Memory Registration", Properties of Memory registration are
+Protection, access permission for READ/WRITE and Remotely/Locally.
+Memory Pinning, means physical memory is locked
+Translation Handle, access the memory from HW
+
+
+
+ 
 
 
 
